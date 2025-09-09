@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - MyApp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">MyApp</div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="chat.html" class="nav-link">Chat</a>
+                <a href="profile.html" class="nav-link active">Profile</a>
+                <a href="index.html" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="main-container">
+        <div class="profile-container">
+            <div class="profile-header">
+                <h1>Profile Settings</h1>
+                <p>Manage your account information</p>
+            </div>
+            
+            <div class="profile-section">
+                <h2>Personal Information</h2>
+                <form class="profile-form" id="profileForm">
+                    <div class="form-group">
+                        <label for="profileName">Name</label>
+                        <input type="text" id="profileName" name="name" value="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input type="email" id="profileEmail" name="email" value="john.doe@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileBio">Bio</label>
+                        <textarea id="profileBio" name="bio" rows="4" placeholder="Tell us about yourself...">Software developer passionate about creating amazing user experiences.</textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+            
+            <div class="profile-section">
+                <h2>Change Password</h2>
+                <form class="profile-form" id="changePasswordForm">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <div class="password-input">
+                            <input type="password" id="currentPassword" name="currentPassword" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('currentPassword')">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newPasswordProfile">New Password</label>
+                        <div class="password-input">
+                            <input type="password" id="newPasswordProfile" name="newPassword" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('newPasswordProfile')">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmNewPasswordProfile">Confirm New Password</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmNewPasswordProfile" name="confirmNewPassword" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmNewPasswordProfile')">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Change Password</button>
+                </form>
+            </div>
+            
+            <div class="profile-section danger-section">
+                <h2>Danger Zone</h2>
+                <p>Once you delete your account, there is no going back. Please be certain.</p>
+                <button class="btn btn-danger" onclick="confirmDelete()">Delete Account</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - MyApp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">MyApp</div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="chat.html" class="nav-link active">Chat</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+                <a href="index.html" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="chat-container">
+        <div class="chat-sidebar">
+            <div class="chat-tabs">
+                <button class="tab-btn active" onclick="switchTab('groups')">Groups</button>
+                <button class="tab-btn" onclick="switchTab('private')">Private</button>
+            </div>
+            
+            <div class="chat-list" id="chatList">
+                <!-- Chat list will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="chat-main">
+            <div class="chat-header" id="chatHeader">
+                <h3>Select a chat</h3>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="no-chat-selected">
+                    <p>Select a chat to start messaging</p>
+                </div>
+            </div>
+            
+            <div class="chat-input" id="chatInput" style="display: none;">
+                <input type="text" id="messageInput" placeholder="Type a message...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

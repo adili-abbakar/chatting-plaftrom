@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - MyApp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-card danger-card">
+            <div class="auth-header">
+                <h1>Delete Account</h1>
+                <p class="danger-text">This action cannot be undone. Please enter your password to confirm.</p>
+            </div>
+            
+            <form class="auth-form" id="deleteAccountForm">
+                <div class="form-group">
+                    <label for="confirmPassword">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="confirmPassword" name="password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-danger">Confirm Deletion</button>
+            </form>
+            
+            <div class="auth-links">
+                <p><a href="profile.html">Cancel</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
