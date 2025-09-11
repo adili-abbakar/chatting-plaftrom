@@ -35,6 +35,10 @@ class Message extends Model
         return (new Carbon($this->created_at)->since());
     }
 
+    public function time(){
+        
+    }
+
     public function updatedSince()
     {
         return (new Carbon($this->updated_at)->since());
