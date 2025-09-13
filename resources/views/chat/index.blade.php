@@ -27,6 +27,25 @@
 
         {{-- Group Chats --}}
         <div class="group-chats hidden">
+          <a class="chat-link" href="{{ route('group.create') }}">
+            <div class="chat-item ">
+              <div class="chat-name create-group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
+                  aria-labelledby="plusCircleTitle" role="img">
+                  <title id="plusCircleTitle">Add item</title>
+                  <circle cx="12" cy="12" r="10" fill="currentColor" />
+                  <path d="M12 8v8M8 12h8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+                <span>
+                  Create Group
+                </span>
+              </div>
+
+
+            </div>
+          </a>
+
           @foreach ($groupChats as $group)
             <a class="chat-link" href="{{ route('chat.show', $group->id) }}">
               <div class="chat-item {{ $chat && $chat->id === $group->id ? 'active-chat' : '' }}">

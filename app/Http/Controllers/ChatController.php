@@ -81,4 +81,10 @@ class ChatController extends Controller
 
         return back();
     }
+
+    function createGroup(Request $request)
+    {
+        $users = User::where('id', '!=', $request->user()->id)->latest()->get();
+        return view('chat.group-creation-form', compact('users'));
+    }
 }

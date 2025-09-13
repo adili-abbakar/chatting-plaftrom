@@ -280,6 +280,31 @@ body {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
+.form-option span {
+  color: black;
+}
+
+.form-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+}
+
+.form-option:hover {
+  background-color: rgb(240, 240, 240);
+  transition: 0.2s;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.form-option-main-container {
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 10px;
+  max-height: 400px;
+}
+
 .session-status {
   padding: 0.5rem;
   border-radius: 12px;
@@ -514,6 +539,13 @@ body {
   color: #1f2937;
 }
 
+.create-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: rgb(60, 224, 60);
+}
+
 .chat-preview {
   color: #6b7280;
   font-size: 0.875rem;
@@ -569,7 +601,6 @@ body {
   padding: 0.5rem;
   border-radius: 8px;
   max-width: 100%;
-
 }
 
 .message-header {

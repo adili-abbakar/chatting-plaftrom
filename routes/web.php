@@ -52,6 +52,8 @@ Route::middleware('auth')->group(function () {
    Route::get('/chat/{chat}', [ChatController::class, 'show'])->name('chat.show');
    Route::get('private-chat/{user}', [ChatController::class, 'getPrivateChat'])->name('chat.private');
    Route::post('send-message/{chat}', [ChatController::class, 'sendMessage'])->name('message.send');
+   Route::get('group-create', [ChatController::class, 'createGroup'])->name('group.create');
+
 
 
 
