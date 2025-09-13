@@ -82,9 +82,25 @@ class ChatController extends Controller
         return back();
     }
 
-    function createGroup(Request $request)
+    function createGroupForm(Request $request)
     {
         $users = User::where('id', '!=', $request->user()->id)->latest()->get();
         return view('chat.group-creation-form', compact('users'));
+    }
+
+    public function createGroup(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string',
+            'members' => 'required|array',
+            'members.*' => 'exists:users,id'
+        ]);
+
+        $membersIds = array_unique(array_merge([$request->user()->id], $data['members']));
+        $chat = Chat::create(['name' => $data['name'], 'isPrivate' => false]);
+
+        $chat->users()->attach($membersIds);
+
+        return redirect(route('chat.show', $chat));
     }
 }

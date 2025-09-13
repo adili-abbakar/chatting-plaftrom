@@ -9,7 +9,7 @@
 
       <div class="profile-section">
         <h2>Create Group</h2>
-        <form class="profile-form  form-with-loader" id="profileForm" method="POST" action="">
+        <form class="profile-form  form-with-loader" id="profileForm" method="POST" action="{{ route('group.create.store') }}">
           @csrf
           <div class="form-group">
             <label for="profileName">Name</label>
