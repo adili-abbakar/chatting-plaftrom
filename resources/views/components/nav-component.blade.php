@@ -25,7 +25,7 @@
         <div class="nav-user-avatar-ctn">
           <img class="nav-user-avatar" src="/images/FB_IMG_17116841657871602.jpg" alt="">
           <div class="nav-user-name">{{ auth()->user()->name }}</div>
-        </div> 
+        </div>
 
       @endauth
       @guest
@@ -38,11 +38,17 @@
         </a>
       @endguest
     </div>
-    
+
   </div>
   @auth
     <div class="nav-menu-ctn" title="Navigation Links Dropdown">
-      <img src="/icons/ellipsis-horizontal.svg" alt="">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-menu" width="24" height="24" viewBox="0 0 24 24"
+        aria-hidden="false" role="img">
+        <title>Menu</title>
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
+
     </div>
   @endauth
 </nav>

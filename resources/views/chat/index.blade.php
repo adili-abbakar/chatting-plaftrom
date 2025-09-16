@@ -14,16 +14,20 @@
           @foreach ($privateChats as $privateChat)
             <a class="chat-link" href="{{ route('chat.show', $privateChat->id) }}">
               <div class="chat-item {{ $chat && $chat->id === $privateChat->id ? 'active-chat' : '' }}">
-                <div class="chat-name">
-                  {{ $privateChat->users->where('id', '!=', auth()->id())->first()->name }}
-                </div>
-                <div class="chat-preview">
-                  {{ $privateChat->messages()->latest()->first()->body ?? 'No Messages Yet' }}
+                <img class="chat-item-avatar" src="/images/FB_IMG_17116841657871602.jpg" alt="user-avart">
+                <div class="chat-item-inner-container">
+                  <div class="chat-name">
+                    {{ $privateChat->users->where('id', '!=', auth()->id())->first()->name }}
+                  </div>
+                  <div class="chat-preview">
+                    {{ Illuminate\Support\Str::limit($privateChat->messages()->latest()->first()->body ?? 'No Messages Yet', 15, '  ...') }}
+                  </div>
                 </div>
               </div>
             </a>
           @endforeach
         </div>
+
 
         {{-- Group Chats --}}
         <div class="group-chats hidden">
@@ -49,9 +53,12 @@
           @foreach ($groupChats as $group)
             <a class="chat-link" href="{{ route('chat.show', $group->id) }}">
               <div class="chat-item {{ $chat && $chat->id === $group->id ? 'active-chat' : '' }}">
-                <div class="chat-name">{{ $group->name }}</div>
-                <div class="chat-preview">
-                  {{ $group->messages()->latest()->first()->body ?? 'No Messages Yet' }}
+                <img class="chat-item-avatar" src="/images/download.jpeg" alt="user-avart">
+                <div class="chat-item-inner-container">
+                  <div class="chat-name">{{ $group->name }}</div>
+                  <div class="chat-preview">
+                    {{ Illuminate\Support\Str::limit($group->messages()->latest()->first()->body ?? 'No Messages Yet', 20, ' ...') }}
+                  </div>
                 </div>
               </div>
             </a>
@@ -63,13 +70,39 @@
     {{-- Chat Main --}}
     <div class="chat-main">
       <div class="chat-header">
-        <h3 class="select-chat">
-          {{ $chat
-              ? ($chat->isPrivate
-                  ? $chat->users->where('id', '!=', auth()->id())->first()->name
-                  : $chat->name)
-              : 'Select a chat' }}
-        </h3>
+        <div class="chat-back-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-back" width="20" height="20"
+            viewBox="0 0 24 24" aria-hidden="false" role="img">
+            <title>Back</title>
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              d="M19 12H5M12 19L5 12l7-7" />
+          </svg>
+        </div>
+        <div class="name-icon-container">
+          @if ($chat)
+            <img src="/images/download.jpeg" alt="chat-icon">
+          @endif
+          <h3 class="select-chat">
+            {{ $chat
+                ? ($chat->isPrivate
+                    ? $chat->users->where('id', '!=', auth()->id())->first()->name
+                    : $chat->name)
+                : 'Select a chat' }}
+          </h3>
+        </div>
+        @if ($chat)
+          <div class="chat-menu-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-menu-vertical" width="20" height="20"
+              viewBox="0 0 24 24" aria-hidden="false" role="img">
+              <title>Menu</title>
+              <circle cx="12" cy="5" r="1.8" fill="currentColor" />
+              <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+              <circle cx="12" cy="19" r="1.8" fill="currentColor" />
+            </svg>
+
+          </div>
+        @endif
+
       </div>
 
       {{-- Chat Messages --}}

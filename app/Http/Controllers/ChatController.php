@@ -101,6 +101,7 @@ class ChatController extends Controller
 
         $chat->users()->attach($membersIds);
 
+
         return redirect(route('chat.show', $chat));
     }
 }

@@ -1,0 +1,70 @@
+# Project Roadmap – Chat & Post Platform
+# Current status:
+#   - Plain CSS styling
+#   - Custom authentication
+#   - Text-only posting (no likes/comments)
+#   - Basic private messaging
+#   - Basic group messaging
+#   - No Pusher or Tailwind
+
+====================================================
+1. View Chat Details (Private & Group)
+   ✅ Create a “Chat Details” page/section
+      – Show chat name, members list (for groups), and basic info
+   Git commit:
+      git commit -m "feat(chat): add chat details view for private and group chats"
+
+----------------------------------------------------
+2. Group Management Basics
+   ✅ Add group title/description
+   ✅ Allow members to leave a group
+   Git commit:
+      git commit -m "feat(group): enable group title/description editing and leaving groups"
+
+----------------------------------------------------
+3. Group Member Roles
+   ✅ Add simple roles (e.g., Admin, Member)
+   ✅ Only admins can edit group info or remove users
+   Git commit:
+      git commit -m "feat(group): introduce admin/member roles with basic permissions"
+
+----------------------------------------------------
+4. Post Enhancements
+   ✅ Add likes to posts
+   ✅ Add comments to posts
+   Git commit:
+      git commit -m "feat(post): add like and comment functionality to text posts"
+
+----------------------------------------------------
+5. User Profiles
+   ✅ Basic profile page (optional avatar upload)
+   ✅ Editable bio or short description
+   Git commit:
+      git commit -m "feat(user): create user profile pages with editable bio"
+
+----------------------------------------------------
+6. Chat UX Improvements
+   ✅ Typing indicator (using AJAX polling)
+   ✅ Message read status (simple “seen” flag)
+   Git commit:
+      git commit -m "feat(chat): add typing indicator and read receipts without real-time libs"
+
+----------------------------------------------------
+7. Notifications (Non-Real-Time)
+   ✅ Basic notification system using database + periodic AJAX checks
+   Git commit:
+      git commit -m "feat(notifications): implement basic database-driven notifications"
+
+----------------------------------------------------
+8. Optional Future: Real-Time Upgrade
+   ✅ Integrate Pusher or Laravel Echo when ready
+   ✅ Replace AJAX polling with real-time updates
+   Git commit:
+      git commit -m "feat(real-time): migrate messaging and notifications to Pusher/Echo"
+====================================================
+
+# How to use:
+# 1. Implement one block at a time.
+# 2. After completing a block, run its Git commit exactly as shown.
+# 3. This sequence stays fully functional without Pusher and lets you add real-time later.
+

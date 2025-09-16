@@ -573,11 +573,24 @@ groupChatBtn.addEventListener("click", () => {
   localStorage.setItem("chatType", "group");
 });
 
-document.querySelector(".chat-header").addEventListener("click", () => {
+let sidebarIsActive = false;
+
+document.querySelector(".chat-back-icon").addEventListener("click", () => {
   document
     .querySelector(".chat-sidebar")
     .classList.toggle("chat-sidebar-active");
+  sidebarIsActive = true;
 });
+
+
+if (sidebarIsActive) {
+  document.querySelector(".chat-back-icon").addEventListener("click", () => {
+    document
+      .querySelector(".chat-sidebar")
+      .classList.remove("chat-sidebar-active");
+    sidebarIsActive = false;
+  });
+}
 
 let chatBtns = document.querySelectorAll(".chat-item");
 
