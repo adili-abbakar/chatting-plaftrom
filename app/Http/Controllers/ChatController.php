@@ -34,12 +34,12 @@ class ChatController extends Controller
     public function show(Request $request, Chat $chat)
     {
         $user = $request->user();
-        $privateChats = $user->chats()->where('isPrivate', true)->get();
-        $groupChats   = $user->chats()->where('isPrivate', false)->get();
+        $privateChats = $user->chats()->where('isPrivate', true)->withMax('messages', 'created_at')->orderBy('messages_max_created_at', 'DESC')->get();
+        $groupChats   = $user->chats()->where('isPrivate', false)->withMax('messages', 'created_at')->orderBy('messages_max_created_at', 'DESC')->get();
 
         // Always reload users for the chat
         $chat->load('users', 'messages.user');
-        $commonGroups = []; 
+        $commonGroups = [];
 
         if ($chat->isPrivate) {
             $chatPatner = $chat->users->where('id', '!=', $user->id)->first();
