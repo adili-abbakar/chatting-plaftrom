@@ -69,7 +69,8 @@
 
     {{-- Chat Main --}}
     <div class="chat-main">
-      <x-chat-header-component :$chat :$commonGroups />
+      <x-chat-header-component :$chat />
+      <x-chat-menu-component :$chat :$commonGroups />
 
 
       {{-- Chat Messages --}}
@@ -103,8 +104,8 @@
         <form action="{{ route('message.send', $chat->id) }}" method="POST" class="chat-input">
           @csrf
           <input type="text" name="body" placeholder="Type a message..." autocomplete="off">
-          <button type="submit"><svg fill="#000000" viewBox="0 0 32 32" width="17"
-              hieght="17" id="Outlined" xmlns="http://www.w3.org/2000/svg" stroke="#000000">
+          <button type="submit"><svg fill="#000000" viewBox="0 0 32 32" width="17" hieght="17" id="Outlined"
+              xmlns="http://www.w3.org/2000/svg" stroke="#000000">
               <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
               <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
               <g id="SVGRepo_iconCarrier">

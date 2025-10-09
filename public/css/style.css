@@ -115,6 +115,10 @@ body::-webkit-scrollbar {
   display: none;
 }
 
+a{
+  text-decoration: none  !important;
+}
+
 /* Container and Layout */
 .container {
   min-height: 100vh;

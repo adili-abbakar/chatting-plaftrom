@@ -116,4 +116,14 @@ class ChatController extends Controller
 
         return redirect(route('chat.show', $chat));
     }
+
+    public function leaveGroupFrom(Chat $chat){
+        return view('danger', ['chat' => $chat]);
+    }
+
+    public function leaveGroup(Request $request, Chat $chat)
+    {
+        $chat->users()->detach([$request->user()->id]);
+        return redirect(route('chat'))->with(['status', 'You Left ' . $chat->name]);
+    }
 }

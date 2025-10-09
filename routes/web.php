@@ -54,6 +54,9 @@ Route::middleware('auth')->group(function () {
    Route::post('send-message/{chat}', [ChatController::class, 'sendMessage'])->name('message.send');
    Route::get('group-create', [ChatController::class, 'createGroupForm'])->name('group.create');
    Route::post('group-create', [ChatController::class, 'createGroup'])->name('group.create.store');
+   Route::get('leave-group-form/{chat}', [ChatController::class, 'leaveGroupFrom'])->name('group.leave.form');
+   Route::post('leave-group/{chat}', [ChatController::class, 'leaveGroup'])->name('group.leave');
+
 
 
 

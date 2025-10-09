@@ -22,4 +22,3 @@
   </div>
 </x-app>
 
-Lorem ipsum dolor sit amet consectetur, adipisicing elit. Molestiae eligendi magni veritatis dolorum expedita sit omnis illo, sunt est, vitae fugit eum eius at sequi qui quis. Neque, doloremque sequi!
