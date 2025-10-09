@@ -69,41 +69,8 @@
 
     {{-- Chat Main --}}
     <div class="chat-main">
-      <div class="chat-header">
-        <div class="chat-back-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-back" width="20" height="20"
-            viewBox="0 0 24 24" aria-hidden="false" role="img">
-            <title>Back</title>
-            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              d="M19 12H5M12 19L5 12l7-7" />
-          </svg>
-        </div>
-        <div class="name-icon-container">
-          @if ($chat)
-            <img src="/images/download.jpeg" alt="chat-icon">
-          @endif
-          <h3 class="select-chat">
-            {{ $chat
-                ? ($chat->isPrivate
-                    ? $chat->users->where('id', '!=', auth()->id())->first()->name
-                    : $chat->name)
-                : 'Select a chat' }}
-          </h3>
-        </div>
-        @if ($chat)
-          <div class="chat-menu-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-menu-vertical" width="20" height="20"
-              viewBox="0 0 24 24" aria-hidden="false" role="img">
-              <title>Menu</title>
-              <circle cx="12" cy="5" r="1.8" fill="currentColor" />
-              <circle cx="12" cy="12" r="1.8" fill="currentColor" />
-              <circle cx="12" cy="19" r="1.8" fill="currentColor" />
-            </svg>
+      <x-chat-header-component :$chat :$commonGroups />
 
-          </div>
-        @endif
-
-      </div>
 
       {{-- Chat Messages --}}
       <div class="chat-messages">
@@ -136,7 +103,19 @@
         <form action="{{ route('message.send', $chat->id) }}" method="POST" class="chat-input">
           @csrf
           <input type="text" name="body" placeholder="Type a message..." autocomplete="off">
-          <button type="submit">Send</button>
+          <button type="submit"><svg fill="#000000" viewBox="0 0 32 32" width="17"
+              hieght="17" id="Outlined" xmlns="http://www.w3.org/2000/svg" stroke="#000000">
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+              <g id="SVGRepo_iconCarrier">
+                <title></title>
+                <g id="Fill">
+                  <path
+                    d="M28.11,13.32,2.13,2.1,7.44,14.85a3.05,3.05,0,0,1,0,2.3L2.13,29.88l26-11a3,3,0,0,0,0-5.51ZM27.31,17,5.87,26.12l3.41-8.2A4.42,4.42,0,0,0,9.56,17H20V15H9.56a4.42,4.42,0,0,0-.28-.92L5.87,5.9l21.45,9.25a1,1,0,0,1,.6.92A1,1,0,0,1,27.31,17Z">
+                  </path>
+                </g>
+              </g>
+            </svg></button>
         </form>
       @endif
     </div>

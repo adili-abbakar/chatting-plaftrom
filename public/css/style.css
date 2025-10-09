@@ -15,7 +15,6 @@
     font-size: 1.4rem !important;
   }
 
-
   .btn,
   .form-group input,
   .form-group textarea {
@@ -107,6 +106,13 @@ body {
   line-height: 1.6;
   color: #333;
   background-color: #f8fafc;
+  overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
 }
 
 /* Container and Layout */
@@ -494,7 +500,7 @@ body {
 /* Chat */
 .chat-container {
   display: flex;
-  height: calc(100vh - 80px);
+  height: calc(100vh - 85px);
   background: #fff;
   border-radius: 12px;
   overflow: hidden;
@@ -582,6 +588,7 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
 .chat-header {
@@ -590,7 +597,8 @@ body {
   background: #f8fafc;
   border-radius: none;
   display: flex;
-  align-items: center;
+  margin: non;
+  align-items: center !important;
 }
 
 .chat-header .name-icon-container {
@@ -600,7 +608,7 @@ body {
   width: 100%;
   padding-top: 8px;
   padding-bottom: 8px;
-
+  padding-left: 10px;
 }
 
 .chat-header .name-icon-container img {
@@ -615,8 +623,7 @@ body {
 
 .chat-menu-icon,
 .chat-back-icon {
-  padding: 10px;
-  height: 100%;
+  padding: 10px 0px 10px 10px;
   border-radius: none;
   display: flex;
   align-items: center;
@@ -631,6 +638,194 @@ body {
   display: none;
 }
 
+.chat-details-container {
+  width: 300px;
+  position: absolute;
+  right: -301px;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid #d1d5db;
+  background-color: white;
+  z-index: 90;
+  overflow-y: auto;
+  overflow-x: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transition: 0.2s;
+}
+
+.chat-details-container-active {
+  right: 0;
+  transition: 0.2s;
+}
+
+.chat-details-main-container {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  overflow-y: auto;
+}
+
+.chat-details-container::-webkit-scrollbar {
+  display: none;
+}
+
+.chat-details-cancle-btn {
+  position: absolute;
+  border-radius: 50%;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+
+.chat-details-cancle-btn:hover {
+  background-color: #f8fafc;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.chat-details-avatar {
+  display: flex;
+  align-items: content;
+  justify-content: center;
+  padding: 15px;
+}
+
+.chat-details-avatar img {
+  height: 150px;
+  width: 150px;
+  border-radius: 50%;
+}
+
+.chat-details-info-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.chat-details-email-bio-container {
+  color: #64748b;
+  padding: 10px;
+}
+
+.chat-details-info-container .chat-details-name {
+  color: black;
+}
+
+.chat-details-groups-membership-in-common {
+  color: black;
+  padding-top: 10px;
+  width: 290px;
+  border-top: #d1d5db 1px solid;
+}
+
+.chat-details-groups-membership-in-common h3 {
+  text-align: center;
+  padding: 5px;
+}
+
+.groups-in-common {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.groups-in-common-null {
+  color: #64748b;
+  font-size: 90%;
+  padding: 20px;
+  text-align: center;
+}
+
+.group-in-common {
+  height: 35px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 15px 5px;
+}
+
+.group-in-common:hover {
+  transition: 0.2s;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.group-in-common img {
+  height: 25px;
+  width: 25px;
+  border-radius: 50%;
+}
+
+.chat-details-group-members {
+  display: flex;
+  flex-direction: column;
+  width: 290px;
+}
+
+.chat-details-group-member {
+  display: flex;
+  align-items: center;
+  height: 35px;
+  gap: 10px;
+  padding: 5px;
+}
+
+.chat-details-group-member img {
+  height: 25px;
+  width: 25px;
+  border-radius: 50%;
+}
+
+.group-in-common div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-user,
+.leave-group {
+  color: red;
+  stroke: red;
+}
+
+.remove-user:hover,
+.leave-group:hover {
+  background-color: rgba(255, 0, 0, 0.205);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.edit-group {
+  color: blue;
+  stroke: blue !important;
+}
+
+.edit-group:hover {
+  background-color: rgb(0, 0, 255, 0.205);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-member {
+  color: rgb(60, 224, 60);
+}
+.add-member-icon{
+  stroke: rgb(60, 224, 60);
+}
+
+.add-member:hover {
+  background-color: rgba(60, 255, 60, 0.205);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
 .chat-messages {
   flex: 1;
   padding: 1rem;
@@ -638,6 +833,14 @@ body {
   display: flex;
   flex-direction: column-reverse;
   gap: 1rem;
+  overflow: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  position: relative;
+}
+
+.chat-messages::-webkit-scrollbar {
+  display: none;
 }
 
 .no-chat-selected {
@@ -713,17 +916,23 @@ body {
 }
 
 .chat-input button {
-  padding: 0.75rem 1.5rem;
-  background: #2563eb;
-  color: #fff;
+  padding: 10px 20px;
+  background: #f1f5f9;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 500;
 }
 
+.chat-input button svg {
+  stroke: blue;
+  color: #000000;
+}
+
 .chat-input button:hover {
-  background: #1d4ed8;
+  border: 1px solid #e2e8f0;
+  /* transition: 0.2s; */
+  cursor: pointer;
 }
 
 /* Profile */

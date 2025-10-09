@@ -26,6 +26,7 @@ class ChatController extends Controller
             'groupChats'   => $groupChats,
             'chat'         => null,             // no chat selected
             'messages'     => collect(),        // empty collection
+            'commonGroups' => collect()
         ]);
     }
 
@@ -38,6 +39,16 @@ class ChatController extends Controller
 
         // Always reload users for the chat
         $chat->load('users', 'messages.user');
+        $commonGroups = []; 
+
+        if ($chat->isPrivate) {
+            $chatPatner = $chat->users->where('id', '!=', $user->id)->first();
+            $commonGroups = Chat::where('isPrivate', false)->whereHas('users', function ($q) use ($user) {
+                $q->where('user_id', $user->id);
+            })->whereHas('users', function ($q) use ($chatPatner) {
+                $q->where('user_id', $chatPatner->id);
+            })->get();
+        }
 
         $messages = $chat->messages()->latest()->get();
 
@@ -47,6 +58,7 @@ class ChatController extends Controller
             'groupChats'   => $groupChats,
             'chat'         => $chat,
             'messages'     => $messages,
+            'commonGroups' => $commonGroups
         ]);
     }
 

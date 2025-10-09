@@ -582,7 +582,6 @@ document.querySelector(".chat-back-icon").addEventListener("click", () => {
   sidebarIsActive = true;
 });
 
-
 if (sidebarIsActive) {
   document.querySelector(".chat-back-icon").addEventListener("click", () => {
     document
@@ -601,3 +600,19 @@ chatBtns.forEach((chatBtn) => {
       .classList.remove("chat-sidebar-active");
   });
 });
+
+let chatMenuBtn = document.querySelector(".chat-menu-icon");
+let closeChatMenuBtn = document.querySelector(".chat-details-cancle-btn");
+let chatMenuCtn = document.querySelector(".chat-details-container");
+
+
+
+
+chatMenuBtn.addEventListener("click", () => {
+  chatMenuCtn.classList.toggle("chat-details-container-active");
+});
+
+
+closeChatMenuBtn.addEventListener('click', () => {
+  chatMenuCtn.classList.toggle("chat-details-container-active");
+})

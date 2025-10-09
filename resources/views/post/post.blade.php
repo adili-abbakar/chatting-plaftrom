@@ -19,8 +19,8 @@
 
     <div class="profile-header">
       <h2>My Posts</h2>
-      @if (count($posts) <= 0)
-        <p>You Did not post any thing yet</p>
+      @if ($posts->isEmpty())
+        <p>You did not post any thing yet</p>
       @endif
     </div>
     <div class="posts-feed">
