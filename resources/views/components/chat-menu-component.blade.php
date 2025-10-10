@@ -53,9 +53,15 @@
                     </div>
                   @else
                     @foreach ($commonGroups as $group)
-                      <div class="group-in-common"> <img src="/images/download.jpeg" alt="group-icon">
-                        <span>{{ $group->name }}</span>
-                      </div>
+                      <a href="{{ route('chat.show', $group->id) }}">
+                        <div title="Chat {{ $group->name }}" class="group-in-common"> <img src="/images/download.jpeg"
+                            alt="group-icon">
+                          <div class="group-in-common-name">
+                            <div>{{ $group->name }}</div>
+                            <x-icons.chat-icon />
+                          </div>
+                        </div>
+                      </a>
                     @endforeach
                   @endif
 
@@ -70,17 +76,21 @@
             <h3>Members ({{ count($chat->users) }})</h3>
             <div class="chat-details-group-members">
               @foreach ($chat->users as $user)
-                <div class="chat-details-group-member">
-
-                  <img src="/images/download.jpeg" alt="{{ $user->name }} avatar">
-                  <div class="chat-details-group-member-details">
-                    @if ($user->id === auth()->id())
-                      <div class="chat-details-group-member-name">{{ 'Me' }}</div>
-                    @else
-                      <div class="chat-details-group-member-name">{{ $user->name }}</div>
-                    @endif
+                <a href="{{ route('chat.show', $chat->id) }}">
+                  <div class="chat-details-group-member" title="chat {{ $user->name }}">
+                    <img src="/images/download.jpeg" alt="{{ $user->name }} avatar">
+                    <div class="chat-details-group-member-details">
+                      @if ($user->id === auth()->id())
+                        <div class="chat-details-group-member-name">{{ 'Me' }}</div>
+                      @else
+                        <div class="chat-details-group-member-name">
+                          <div>{{ $user->name }}</div>
+                          <x-icons.chat-icon />
+                        </div>
+                      @endif
+                    </div>
                   </div>
-                </div>
+                </a>
               @endforeach
             </div>
 
