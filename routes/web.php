@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\SignUpController;
 use App\Http\Controllers\ChatController;
+use App\Http\Controllers\GroupChatController;
 use App\Http\Controllers\PostContoller;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
@@ -52,13 +53,12 @@ Route::middleware('auth')->group(function () {
    Route::get('/chat/{chat}', [ChatController::class, 'show'])->name('chat.show');
    Route::get('private-chat/{user}', [ChatController::class, 'getPrivateChat'])->name('chat.private');
    Route::post('send-message/{chat}', [ChatController::class, 'sendMessage'])->name('message.send');
-   Route::get('group-create', [ChatController::class, 'createGroupForm'])->name('group.create');
-   Route::post('group-create', [ChatController::class, 'createGroup'])->name('group.create.store');
-   Route::get('leave-group-form/{chat}', [ChatController::class, 'leaveGroupFrom'])->name('group.leave.form');
-   Route::post('leave-group/{chat}', [ChatController::class, 'leaveGroup'])->name('group.leave');
-
-
-
+   Route::get('group-create', [GroupChatController::class, 'createGroupForm'])->name('group.create');
+   Route::post('group-create', [GroupChatController::class, 'createGroup'])->name('group.create.store');
+   Route::get('leave-group-form/{chat}', [GroupChatController::class, 'leaveGroupFrom'])->name('group.leave.form');
+   Route::post('leave-group/{chat}', [GroupChatController::class, 'leaveGroup'])->name('group.leave');
+   Route::get('update-group-form/{chat}', [GroupChatController::class, 'updateGroupForm'])->name('group.update.form');
+   Route::post('update-group/{chat}', [GroupChatController::class, 'updateGroup'])->name('group.update');
 
 
 

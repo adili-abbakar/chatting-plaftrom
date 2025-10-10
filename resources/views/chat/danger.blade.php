@@ -7,8 +7,7 @@
       <p>You can only go back if you are added to the group again.</p>
 
       <form action="{{ route('group.leave', $chat) }}" method="post">
-        @csrf
-        <input type="submit" class="btn btn-danger"Leave Group />
+        @csrf <input type="submit" class="btn btn-danger"Leave Group />
       </form>
     </div>
   </div>

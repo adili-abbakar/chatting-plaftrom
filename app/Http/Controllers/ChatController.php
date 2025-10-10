@@ -17,8 +17,8 @@ class ChatController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        $privateChats = $user->chats()->where('isPrivate', true)->get();
-        $groupChats   = $user->chats()->where('isPrivate', false)->get();
+        $privateChats = $user->chats()->where('isPrivate', true)->withMax('messages', 'created_at')->orderBy('messages_max_created_at', 'DESC')->get();
+        $groupChats   = $user->chats()->where('isPrivate', false)->withMax('messages', 'created_at')->orderBy('messages_max_created_at', 'DESC')->get();
 
         return view('chat.index', [
             'user'         => $user,
@@ -29,7 +29,6 @@ class ChatController extends Controller
             'commonGroups' => collect()
         ]);
     }
-
 
     public function show(Request $request, Chat $chat)
     {
@@ -62,8 +61,6 @@ class ChatController extends Controller
         ]);
     }
 
-
-
     public function getPrivateChat(Request $request, User $user)
     {
         $authUser = $request->user();
@@ -94,36 +91,6 @@ class ChatController extends Controller
         return back();
     }
 
-    function createGroupForm(Request $request)
-    {
-        $users = User::where('id', '!=', $request->user()->id)->latest()->get();
-        return view('chat.group-creation-form', compact('users'));
-    }
 
-    public function createGroup(Request $request)
-    {
-        $data = $request->validate([
-            'name' => 'required|string',
-            'members' => 'required|array',
-            'members.*' => 'exists:users,id'
-        ]);
-
-        $membersIds = array_unique(array_merge([$request->user()->id], $data['members']));
-        $chat = Chat::create(['name' => $data['name'], 'isPrivate' => false]);
-
-        $chat->users()->attach($membersIds);
-
-
-        return redirect(route('chat.show', $chat));
-    }
-
-    public function leaveGroupFrom(Chat $chat){
-        return view('danger', ['chat' => $chat]);
-    }
-
-    public function leaveGroup(Request $request, Chat $chat)
-    {
-        $chat->users()->detach([$request->user()->id]);
-        return redirect(route('chat'))->with(['status', 'You Left ' . $chat->name]);
-    }
+    
 }
